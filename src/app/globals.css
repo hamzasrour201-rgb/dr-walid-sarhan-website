@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* ─── Custom Properties ─────────────────────────────────────── */
+:root {
+  --color-sage: #3A4A4A;
+  --color-cream: #F7F3ED;
+  --color-gold: #B8956A;
+  --color-charcoal: #1A1A1A;
+  --color-mist: #E8E4DD;
+}
+
+/* ─── Base RTL Setup ────────────────────────────────────────── */
+html {
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  overflow-x: hidden;
+}
+
+/* ─── Custom Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-cream); }
+::-webkit-scrollbar-thumb { background: var(--color-gold); border-radius: 3px; }
+
+::selection {
+  background: var(--color-gold);
+  color: #fff;
+}
+
+/* ─── Typography ────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* ─── Custom Cursor ─────────────────────────────────────────── */
+* { cursor: none !important; }
+@media (pointer: coarse) { * { cursor: auto !important; } }
+
+/* ─── Lenis ─────────────────────────────────────────────────── */
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ─── Marquee ───────────────────────────────────────────────── */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+  will-change: transform;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+/* ─── Gold Underline ────────────────────────────────────────── */
+.gold-underline { position: relative; }
+.gold-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  right: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-gold);
+  transition: width 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.gold-underline:hover::after { width: 100%; }
+
+/* ─── Card Lift ─────────────────────────────────────────────── */
+.card-lift {
+  transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1),
+              box-shadow 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.card-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.12);
+}
+
+/* ─── Pulse Animation ───────────────────────────────────────── */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.25; }
+  50% { transform: scale(1.08); opacity: 0.12; }
+}
+.breathe { animation: breathe 8s ease-in-out infinite; }
+
+/* ─── Float Particles ───────────────────────────────────────── */
+@keyframes float-a {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(12px, -18px); }
+  66% { transform: translate(-8px, 10px); }
+}
+@keyframes float-b {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(-16px, 12px); }
+  66% { transform: translate(10px, -8px); }
+}
+@keyframes float-c {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(8px, -14px); }
+}
+.particle-a { animation: float-a 9s ease-in-out infinite; }
+.particle-b { animation: float-b 12s ease-in-out infinite 2s; }
+.particle-c { animation: float-c 7s ease-in-out infinite 4s; }
+
+/* ─── Scroll Indicator ──────────────────────────────────────── */
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(8px); opacity: 0.4; }
+}
+.scroll-indicator { animation: scroll-bounce 2s ease-in-out infinite; }
+
+/* ─── Reduced Motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .marquee-track { animation: none; }
+}
+
+/* ─── Focus ─────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ─── Neuron BG Pattern ─────────────────────────────────────── */
+.neuron-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='1.5' fill='%23B8956A' opacity='0.08'/%3E%3Cline x1='40' y1='40' x2='75' y2='15' stroke='%23B8956A' stroke-width='0.5' opacity='0.05'/%3E%3Cline x1='40' y1='40' x2='8' y2='65' stroke='%23B8956A' stroke-width='0.5' opacity='0.05'/%3E%3Cline x1='40' y1='40' x2='70' y2='72' stroke='%23B8956A' stroke-width='0.5' opacity='0.05'/%3E%3Cline x1='40' y1='40' x2='10' y2='20' stroke='%23B8956A' stroke-width='0.5' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* ─── Section Spacing ───────────────────────────────────────── */
+.section-pad { padding-top: 5rem; padding-bottom: 5rem; }
+@media (min-width: 1024px) { .section-pad { padding-top: 7rem; padding-bottom: 7rem; } }
+
+/* ─── Text Gradient Gold ────────────────────────────────────── */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #B8956A, #D4A878, #B8956A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
